@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager — Gestor de tareas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">Organización diaria</p>
+            <h1>Gestor de tareas</h1>
+        </div>
+
+        <div class="header-controls">
+            <button
+            type="button"
+            class="theme-toggle-btn"
+            id="themeToggleBtn"
+            aria-pressed="false"
+            >
+            Modo oscuro
+        </button>
+
+        <div class="stats" id="taskStats" aria-label="Estadísticas de tareas">
+            <span class="stat-pill">Total: <strong id="totalCount">0</strong></span>
+            <span class="stat-pill">Pendientes: <strong id="pendingCount">0</strong></span>
+            <span class="stat-pill">Completadas: <strong id="completedCount">0</strong></span>
+        </div>
+
+        </div>
+    </header>
+
+
+    <form class="task-form" id="taskForm">
+        <input
+        type="text"
+        id="taskInput"
+        placeholder="Escribe una nueva tarea..."
+        required
+        autocomplete="off"  
+        />
+
+        <input
+        type="date"
+        id="dueDateInput"
+        aria-label="Fecha límite"  
+        />
+
+        <select id="prioritySelect" aria-label="Prioridad de la tarea">
+            <option value="media" selected>Media</option>
+            <option value="alta">Alta</option>
+            <option value="baja">Baja</option>  
+        </select>
+
+        <button type="submit" class="btn btn-primary">Añadir</button>
+    </form>
+
+    
+
+    <section class="toolbar" aria-label="Filtros y búsqueda de tareas">
+        <div class="search-box">
+            <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar tareas por nombre..."
+            aria-label="Buscar tareas por nombre"
+            autocomplete="off"
+            />
+        </div>
+
+        <div class="filters" role="tablist">
+            <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+            <button type="button" class="filter-btn" data-filter="active">Activas</button>    
+            <button type="button" class="filter-btn" data-filter="completed">Completadas</button>
+
+        </div>
+
+        <div class="sort-box">
+            <label for="sortSelect" class="sort-label">Ordenar:</label>
+            <select id="sortSelect" class="sort-select">
+                <option value="default">Recientes</option>
+                <option value="priority">Prioridad (Alta a Baja)</option>  
+                <option value="dueDate">Fecha límite (Próxima)</option>
+
+            </select>
+        </div>
+
+        <div class="toolbar-actions">
+            <input
+            type="file"
+            id="importCsvInput"
+            accept=".csv,text/csv"
+            hidden
+            />
+
+            <button type="button" class="btn btn-secondary" id="importCsvBtn">
+                Importar CSV
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="exportCsvBtn">
+                Exportar CSV  
+            </button>
+
+            <button type="button" class="btn btn-ghost" id="clearCompletedBtn">
+                Limpiar completadas
+            </button>
+        </div>
+
+    </section>
+
+    <section
+    class="notifications-banner"
+    id="notificationsBanner"
+    aria-live="polite"
+    hidden
+    >
+
+    <div class="notifications-content">
+        <strong class="notifications-title">Tareas próximas</strong>
+        <p class="notifications-text" id="notificationsText"></p>
+    </div>
+
+    <button
+    type="button"
+    class="notifications-dismiss-btn"
+    id="dismissNotificationsBtn"
+    aria-label="Ocultar aviso de tareas próximas"
+    >
+    Ocultar
+    </button>
+    </section>
+
+
+    <ul class="task-list" id="taskList" aria-live="polite"></ul>
+    <div class="undo-bar" id="undoBar" role="status" aria-live="polite" hidden>
+        <span class="undo-text" id="undoText"></span>
+        <button type="button" class="undo-btn" id="undoBtn">Deshacer</button>
+    </div>
+    <p class="empty-state" id="emptyState">No hay tareas en esta vista.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
